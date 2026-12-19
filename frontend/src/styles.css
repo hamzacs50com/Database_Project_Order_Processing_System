@@ -5,24 +5,24 @@
 
 :root {
   --bg: #f6f4ef;
-  --bg-mesh-1: rgba(99, 102, 241, 0.08);
+  --bg-mesh-1: rgba(138, 42, 77, 0.08);
   --bg-mesh-2: rgba(245, 158, 11, 0.07);
   --surface: #ffffff;
   --surface-subtle: #f8f7f3;
   --surface-glass: rgba(255, 255, 255, 0.78);
   --border: rgba(15, 23, 42, 0.09);
   --border-strong: rgba(15, 23, 42, 0.16);
-  --text: #0b1120;
+  --text: #1a1418;
   --text-secondary: #475569;
   --muted: #64748b;
 
-  --primary: #4338ca;
-  --primary-mid: #4f46e5;
-  --primary-hover: #3730a3;
+  --primary: #6e1f3c;
+  --primary-mid: #8a2a4d;
+  --primary-hover: #55172e;
   --primary-soft: rgba(79, 70, 229, 0.1);
-  --gold: #d97706;
+  --gold: #b8893b;
   --gold-soft: rgba(217, 119, 6, 0.12);
-  --navy: #0b1120;
+  --navy: #1a1418;
 
   --success: #059669;
   --success-hover: #047857;
@@ -30,7 +30,7 @@
   --danger: #dc2626;
   --danger-hover: #b91c1c;
   --danger-soft: rgba(220, 38, 38, 0.1);
-  --warning: #d97706;
+  --warning: #b8893b;
   --warning-soft: rgba(217, 119, 6, 0.12);
 
   --radius-sm: 9px;
@@ -46,10 +46,10 @@
 }
 
 [data-theme='dark'] {
-  --bg: #070b14;
-  --bg-mesh-1: rgba(99, 102, 241, 0.16);
+  --bg: #151014;
+  --bg-mesh-1: rgba(138, 42, 77, 0.16);
   --bg-mesh-2: rgba(245, 158, 11, 0.1);
-  --surface: #0f172a;
+  --surface: #1f181d;
   --surface-subtle: #162033;
   --surface-glass: rgba(15, 23, 42, 0.8);
   --border: rgba(255, 255, 255, 0.09);
@@ -58,13 +58,13 @@
   --text-secondary: #cbd5e1;
   --muted: #94a3b8;
 
-  --primary: #6366f1;
-  --primary-mid: #818cf8;
-  --primary-hover: #4f46e5;
-  --primary-soft: rgba(99, 102, 241, 0.2);
-  --gold: #fbbf24;
+  --primary: #a23a5e;
+  --primary-mid: #d0728f;
+  --primary-hover: #8a2a4d;
+  --primary-soft: rgba(138, 42, 77, 0.2);
+  --gold: #e0bc75;
   --gold-soft: rgba(251, 191, 36, 0.16);
-  --navy: #1e293b;
+  --navy: #2a2127;
 
   --success: #10b981;
   --success-hover: #059669;
@@ -72,7 +72,7 @@
   --danger: #f87171;
   --danger-hover: #ef4444;
   --danger-soft: rgba(239, 68, 68, 0.18);
-  --warning: #fbbf24;
+  --warning: #e0bc75;
   --warning-soft: rgba(251, 191, 36, 0.18);
 
   --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
@@ -237,10 +237,10 @@ code {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #6366f1 0%, #4338ca 60%, #d97706 140%);
+  background: linear-gradient(135deg, #a23a5e 0%, #6e1f3c 60%, #b8893b 140%);
   display: grid;
   place-items: center;
-  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.45);
+  box-shadow: 0 4px 14px rgba(138, 42, 77, 0.45);
 }
 
 .nav-links {
@@ -279,7 +279,7 @@ code {
 }
 
 .nav-btn.active {
-  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  background: linear-gradient(135deg, #8a2a4d, #a23a5e);
   color: #fff;
   box-shadow: 0 4px 14px rgba(79, 70, 229, 0.42);
 }
@@ -290,7 +290,7 @@ code {
 
 .nav-btn.theme-btn {
   padding: 0.45rem;
-  color: #fde68a;
+  color: #efdcb4;
   background: rgba(255, 255, 255, 0.06);
   border-color: rgba(255, 255, 255, 0.1);
 }
@@ -341,7 +341,7 @@ code {
   width: 26px;
   height: 26px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #818cf8, #4f46e5);
+  background: linear-gradient(135deg, #d0728f, #8a2a4d);
   color: #fff;
   font-size: 0.7rem;
   font-weight: 800;
@@ -426,7 +426,7 @@ code {
   border-radius: var(--radius-lg);
   padding: 2rem 2.25rem;
   margin-bottom: 1.4rem;
-  background: linear-gradient(130deg, #0b1120 0%, #1e293b 45%, #312e81 85%, #4338ca 100%);
+  background: linear-gradient(130deg, #1a1418 0%, #2a2127 45%, #3d1022 85%, #6e1f3c 100%);
   color: #fff;
   display: flex;
   flex-wrap: wrap;
@@ -457,7 +457,7 @@ code {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-weight: 700;
-  color: #fde68a;
+  color: #efdcb4;
   background: rgba(251, 191, 36, 0.14);
   border: 1px solid rgba(251, 191, 36, 0.28);
   padding: 0.24rem 0.7rem;
@@ -542,7 +542,7 @@ code {
 .auth-hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(155deg, #070b14 0%, #172038 48%, #312e81 100%);
+  background: linear-gradient(155deg, #151014 0%, #172038 48%, #3d1022 100%);
   color: #fff;
   padding: 2.6rem 2.3rem;
   display: flex;
@@ -594,7 +594,7 @@ code {
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.07em;
-  color: #fde68a;
+  color: #efdcb4;
   font-weight: 700;
   margin-bottom: 0.65rem;
 }
@@ -621,7 +621,7 @@ code {
 }
 
 .demo-account-btn:hover {
-  background: rgba(99, 102, 241, 0.38);
+  background: rgba(138, 42, 77, 0.38);
   border-color: rgba(165, 180, 252, 0.5);
   transform: translateX(4px);
 }
@@ -886,14 +886,14 @@ button:disabled {
 }
 
 .pill-btn.active {
-  background: linear-gradient(135deg, #0f172a, #312e81);
+  background: linear-gradient(135deg, #1f181d, #3d1022);
   color: #fff;
   border-color: transparent;
   box-shadow: 0 4px 12px rgba(49, 46, 129, 0.28);
 }
 
 [data-theme='dark'] .pill-btn.active {
-  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  background: linear-gradient(135deg, #8a2a4d, #a23a5e);
 }
 
 .view-toggle {
@@ -948,7 +948,7 @@ button:disabled {
 .book-card:hover {
   transform: translateY(-6px);
   box-shadow: var(--shadow-lg);
-  border-color: rgba(99, 102, 241, 0.3);
+  border-color: rgba(138, 42, 77, 0.3);
 }
 
 .book-cover-stage {
@@ -1186,7 +1186,7 @@ button:disabled {
   padding: 1.35rem 1.4rem;
   margin-bottom: 1.25rem;
   color: #fff;
-  background: linear-gradient(135deg, #0b1120 0%, #1e293b 48%, #4338ca 100%);
+  background: linear-gradient(135deg, #1a1418 0%, #2a2127 48%, #6e1f3c 100%);
   box-shadow: 0 14px 30px -10px rgba(49, 46, 129, 0.55);
   min-height: 174px;
   display: flex;
@@ -1215,7 +1215,7 @@ button:disabled {
   width: 38px;
   height: 28px;
   border-radius: 6px;
-  background: linear-gradient(135deg, #fcd34d, #d97706);
+  background: linear-gradient(135deg, #fcd34d, #b8893b);
   opacity: 0.92;
 }
 
@@ -1399,10 +1399,10 @@ tbody tr:hover {
 
 .bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, #4338ca, #818cf8);
+  background: linear-gradient(90deg, #6e1f3c, #d0728f);
   border-radius: 999px;
   transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  box-shadow: 0 0 10px rgba(99, 102, 241, 0.35);
+  box-shadow: 0 0 10px rgba(138, 42, 77, 0.35);
 }
 
 .bar-fill-green {
@@ -1616,7 +1616,7 @@ tbody tr:hover {
   width: 62px;
   height: 62px;
   border-radius: 16px;
-  background: linear-gradient(135deg, #4f46e5, #d97706);
+  background: linear-gradient(135deg, #8a2a4d, #b8893b);
   color: #fff;
   font-size: 1.35rem;
   font-weight: 800;

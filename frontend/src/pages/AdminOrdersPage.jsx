@@ -1,8 +1,10 @@
+import { useI18n } from '../i18n';
 import React, { useEffect, useState } from 'react';
 import { apiRequest } from '../api';
 import { Icon } from '../components/Icons';
 
 export default function AdminOrdersPage({ notify }) {
+  const { t } = useI18n();
   const [orders, setOrders] = useState([]);
   const [filter, setFilter] = useState('All');
 
@@ -36,9 +38,9 @@ export default function AdminOrdersPage({ notify }) {
     <div>
       <div className="page-header">
         <div>
-          <h2>Publisher Replenishment Orders</h2>
+          <h2>{t('Publisher Replenishment Orders')}</h2>
           <p className="page-subtitle">
-            Confirming a pending order triggers automatic restocking in MySQL.
+            {t('Confirming a pending order adds its quantity to the stock automatically.')}
           </p>
         </div>
         <div className="pill-row" style={{ marginTop: 0 }}>
@@ -59,14 +61,14 @@ export default function AdminOrdersPage({ notify }) {
         <table>
           <thead>
             <tr>
-              <th>Order ID</th>
-              <th>Book</th>
-              <th>Publisher</th>
-              <th>Qty Ordered</th>
-              <th>Current Stock</th>
-              <th>Order Date</th>
-              <th>Status</th>
-              <th>Action</th>
+              <th>{t('Order ID')}</th>
+              <th>{t('Book')}</th>
+              <th>{t('Publisher')}</th>
+              <th>{t('Qty Ordered')}</th>
+              <th>{t('Current Stock')}</th>
+              <th>{t('Order Date')}</th>
+              <th>{t('Status')}</th>
+              <th>{t('Action')}</th>
             </tr>
           </thead>
           <tbody>
@@ -83,17 +85,17 @@ export default function AdminOrdersPage({ notify }) {
                 <td>{new Date(o.order_date).toLocaleDateString()}</td>
                 <td>
                   <span className={o.status === 'Confirmed' ? 'badge badge-green' : 'badge badge-amber'}>
-                    {o.status}
+                    {t(o.status)}
                   </span>
                 </td>
                 <td>
                   {o.status === 'Pending' ? (
                     <button className="btn btn-success btn-sm" onClick={() => confirmOrder(o.order_id)}>
                       <Icon name="check" size={14} />
-                      Confirm Receipt
+                      {t('Confirm Receipt')}
                     </button>
                   ) : (
-                    <span style={{ color: 'var(--muted)', fontSize: '0.82rem' }}>Restocked</span>
+                    <span style={{ color: 'var(--muted)', fontSize: '0.82rem' }}>{t('Restocked')}</span>
                   )}
                 </td>
               </tr>

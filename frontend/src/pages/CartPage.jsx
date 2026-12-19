@@ -1,8 +1,10 @@
+import { useI18n } from '../i18n';
 import React, { useEffect, useState } from 'react';
 import { apiRequest } from '../api';
 import { Icon, CATEGORY_META } from '../components/Icons';
 
 export default function CartPage({ onCartUpdated, onGoCatalog, onGoOrders, notify }) {
+  const { t } = useI18n();
   const [cart, setCart] = useState({ items: [], total_price: 0 });
   const [cardNumber, setCardNumber] = useState('');
   const [cardExpiry, setCardExpiry] = useState('');
@@ -75,14 +77,14 @@ export default function CartPage({ onCartUpdated, onGoCatalog, onGoOrders, notif
     <div>
       <div className="page-header">
         <div>
-          <h2>Shopping Cart &amp; Checkout</h2>
+          <h2>{t('Shopping Cart & Checkout')}</h2>
           <p className="page-subtitle">
             {totalItems === 0 ? 'Your bag is waiting for a great book.' : `${totalItems} item${totalItems === 1 ? '' : 's'} ready for checkout`}
           </p>
         </div>
         <button className="btn btn-secondary" onClick={onGoCatalog}>
           <Icon name="book" size={15} />
-          Continue Shopping
+          {t('Continue Shopping')}
         </button>
       </div>
 
@@ -91,10 +93,10 @@ export default function CartPage({ onCartUpdated, onGoCatalog, onGoOrders, notif
           {cart.items.length === 0 ? (
             <div className="empty-state">
               <Icon name="cart" size={40} />
-              <h3>Your cart is empty</h3>
-              <p>Browse our bookstore catalog to add books to your cart.</p>
+              <h3>{t('Your cart is empty')}</h3>
+              <p>{t('Browse our bookstore catalog to add books to your cart.')}</p>
               <button className="btn" onClick={onGoCatalog}>
-                Explore Catalog
+                {t('Explore Catalog')}
                 <Icon name="arrowRight" size={15} />
               </button>
             </div>
@@ -106,7 +108,7 @@ export default function CartPage({ onCartUpdated, onGoCatalog, onGoOrders, notif
                 return (
                   <div className="cart-item-row stagger-in" style={{ animationDelay: `${idx * 45}ms` }} key={item.isbn}>
                     <div className="cart-item-thumb" style={{ background: bg }}>
-                      BOOK
+                      {t('BOOK')}
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>{item.title}</div>
@@ -120,7 +122,7 @@ export default function CartPage({ onCartUpdated, onGoCatalog, onGoOrders, notif
                     <button
                       className="btn btn-danger btn-sm"
                       onClick={() => removeItem(item.isbn, item.title)}
-                      title="Remove item"
+                      title={t('Remove item')}
                     >
                       <Icon name="trash" size={14} />
                     </button>
@@ -145,11 +147,11 @@ export default function CartPage({ onCartUpdated, onGoCatalog, onGoOrders, notif
             </div>
             <div className="cc-bottom" style={{ position: 'relative', zIndex: 1 }}>
               <div>
-                <div>Amount Due</div>
+                <div>{t('Amount Due')}</div>
                 <div className="cc-value">${Number(cart.total_price).toFixed(2)}</div>
               </div>
               <div style={{ textAlign: 'right' }}>
-                <div>Expires</div>
+                <div>{t('Expires')}</div>
                 <div className="cc-value">{displayExpiry}</div>
               </div>
             </div>
@@ -160,11 +162,11 @@ export default function CartPage({ onCartUpdated, onGoCatalog, onGoOrders, notif
             <span>${Number(cart.total_price).toFixed(2)}</span>
           </div>
           <div className="summary-row">
-            <span>Shipping</span>
-            <span className="badge badge-green">Free Express</span>
+            <span>{t('Shipping')}</span>
+            <span className="badge badge-green">{t('Free Express')}</span>
           </div>
           <div className="summary-row summary-total">
-            <span>Total</span>
+            <span>{t('Total')}</span>
             <span>${Number(cart.total_price).toFixed(2)}</span>
           </div>
 
@@ -177,7 +179,7 @@ export default function CartPage({ onCartUpdated, onGoCatalog, onGoOrders, notif
 
           <form onSubmit={handleCheckout} className="form-stack" style={{ marginTop: '1.15rem' }}>
             <div>
-              <label>Credit Card Number</label>
+              <label>{t('Credit Card Number')}</label>
               <input
                 value={cardNumber}
                 onChange={(e) => setCardNumber(formatCardNumber(e.target.value))}
@@ -187,7 +189,7 @@ export default function CartPage({ onCartUpdated, onGoCatalog, onGoOrders, notif
               />
             </div>
             <div>
-              <label>Expiry Date (MM/YY)</label>
+              <label>{t('Expiry Date (MM/YY)')}</label>
               <input
                 value={cardExpiry}
                 onChange={(e) => setCardExpiry(formatExpiry(e.target.value))}
@@ -207,7 +209,7 @@ export default function CartPage({ onCartUpdated, onGoCatalog, onGoOrders, notif
               }}
             >
               <Icon name="zap" size={14} />
-              Auto-Fill Valid Test Card
+              {t('Auto-Fill Valid Test Card')}
             </button>
             <button
               className="btn btn-success btn-block"

@@ -1,8 +1,10 @@
+import { useI18n } from '../i18n';
 import React, { useEffect, useState } from 'react';
 import { apiRequest } from '../api';
 import { Icon } from '../components/Icons';
 
 export default function OrdersPage({ onGoCatalog }) {
+  const { t } = useI18n();
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -18,7 +20,7 @@ export default function OrdersPage({ onGoCatalog }) {
     <div>
       <div className="page-header">
         <div>
-          <h2>My Order History</h2>
+          <h2>{t('My Order History')}</h2>
           <p className="page-subtitle">
             {loading ? 'Loading your orders...' : `${orders.length} past order${orders.length === 1 ? '' : 's'}`}
           </p>
@@ -35,10 +37,10 @@ export default function OrdersPage({ onGoCatalog }) {
       {!loading && orders.length === 0 ? (
         <div className="card empty-state">
           <Icon name="package" size={38} />
-          <h3>No past orders yet</h3>
-          <p>Once you complete a checkout, your order receipts will appear here.</p>
+          <h3>{t('No past orders yet')}</h3>
+          <p>{t('Once you complete a checkout, your order receipts will appear here.')}</p>
           {onGoCatalog && (
-            <button className="btn" onClick={onGoCatalog}>Explore Catalog</button>
+            <button className="btn" onClick={onGoCatalog}>{t('Explore Catalog')}</button>
           )}
         </div>
       ) : (
@@ -63,11 +65,11 @@ export default function OrdersPage({ onGoCatalog }) {
               <table>
                 <thead>
                   <tr>
-                    <th>ISBN</th>
-                    <th>Book Title</th>
-                    <th>Qty</th>
-                    <th>Unit Price</th>
-                    <th>Subtotal</th>
+                    <th>{t('ISBN')}</th>
+                    <th>{t('Book Title')}</th>
+                    <th>{t('Qty')}</th>
+                    <th>{t('Unit Price')}</th>
+                    <th>{t('Subtotal')}</th>
                   </tr>
                 </thead>
                 <tbody>

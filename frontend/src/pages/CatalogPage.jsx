@@ -1,11 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { apiRequest } from '../api';
 import { Icon, CATEGORY_META } from '../components/Icons';
+import { useI18n } from '../i18n';
+import QuickView from '../components/QuickView';
+import Cover from '../components/Cover';
 import BookCard from '../components/BookCard';
 
 const CATEGORIES = ['All', 'Science', 'Art', 'Religion', 'History', 'Geography'];
 
 export default function CatalogPage({ onCartUpdated, notify }) {
+  const { t } = useI18n();
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [viewMode, setViewMode] = useState('grid');
@@ -88,25 +92,14 @@ export default function CatalogPage({ onCartUpdated, notify }) {
       {/* Editorial Hero Banner */}
       <section className="catalog-hero">
         <div style={{ position: 'relative', zIndex: 1 }}>
-          <div className="catalog-hero-eyebrow">
-            <Icon name="sparkles" size={12} />
-            Fall 2026 Collection
-          </div>
-          <h1>Discover Your Next Great Read</h1>
+          <h1>{t('heroTitle')}</h1>
           <p>
-            Search across ISBN, title, author, publisher, or category with real-time stock visibility straight from MySQL.
+            {t('heroText')}
           </p>
         </div>
 
-        <div className="hero-stats">
-          <div className="hero-stat">
-            <div className="hero-stat-num">{books.length}</div>
-            <div className="hero-stat-label">Titles</div>
-          </div>
-          <div className="hero-stat">
-            <div className="hero-stat-num">{totalUnits}</div>
-            <div className="hero-stat-label">In Stock</div>
-          </div>
+        <div className="hero-shelf" aria-hidden="true">
+          {books.slice(0, 3).map((b) => <Cover key={b.isbn} book={b} />)}
         </div>
       </section>
 
@@ -119,12 +112,12 @@ export default function CatalogPage({ onCartUpdated, notify }) {
               <input
                 value={filters.title}
                 onChange={(e) => setFilters({ ...filters, title: e.target.value })}
-                placeholder="Search by book title..."
+                placeholder={t('searchTitle')}
               />
             </div>
             <button className="btn" type="submit">
               <Icon name="search" size={15} />
-              Search
+              {t('search')}
             </button>
             <button
               type="button"
@@ -132,10 +125,10 @@ export default function CatalogPage({ onCartUpdated, notify }) {
               onClick={() => setShowAdvanced((s) => !s)}
             >
               <Icon name="sliders" size={15} />
-              Filters
+              {t('filters')}
             </button>
             <button type="button" className="btn btn-secondary" onClick={resetFilters}>
-              Reset
+              {t('reset')}
             </button>
             <div className="view-toggle" role="group" aria-label="View mode">
               <button
@@ -165,7 +158,7 @@ export default function CatalogPage({ onCartUpdated, notify }) {
                 className={`pill-btn ${filters.category === cat ? 'active' : ''}`}
                 onClick={() => handleCategoryClick(cat)}
               >
-                {cat}
+{t(cat)}
               </button>
             ))}
           </div>
@@ -281,119 +274,12 @@ export default function CatalogPage({ onCartUpdated, notify }) {
       )}
 
       {/* Book Quick-View Modal */}
-      {quickBook && (() => {
-        const meta = CATEGORY_META[quickBook.category] || CATEGORY_META.Science;
-        const pct = Math.min(100, Math.round((quickBook.stock_quantity / Math.max(quickBook.threshold * 2, 10)) * 100));
-        const meterColor = quickBook.stock_quantity <= 0
-          ? '#ef4444'
-          : quickBook.stock_quantity < quickBook.threshold
-            ? '#f59e0b'
-            : '#10b981';
-
-        return (
-          <div className="modal-backdrop" onClick={() => setQuickBook(null)}>
-            <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-              <div className="modal-header">
-                <span className="badge badge-indigo">{quickBook.category} • {quickBook.publication_year}</span>
-                <button className="btn btn-ghost btn-sm" onClick={() => setQuickBook(null)}>
-                  <Icon name="x" size={18} />
-                </button>
-              </div>
-
-              <div className="quickview-grid">
-                <div className="quickview-cover" style={{ background: meta.bg }}>
-                  <div className="book-spine" style={{ background: meta.spine }} />
-                  <div style={{ position: 'relative', zIndex: 2, paddingLeft: '0.5rem' }}>
-                    <span className="book-cover-tag">{quickBook.category}</span>
-                  </div>
-                  <div className="serif" style={{ position: 'relative', zIndex: 2, paddingLeft: '0.5rem', fontSize: '1.25rem', fontWeight: 700, lineHeight: 1.25 }}>
-                    {quickBook.title}
-                  </div>
-                  <div style={{ position: 'relative', zIndex: 2, paddingLeft: '0.5rem', fontSize: '0.75rem', opacity: 0.85, fontFamily: 'monospace' }}>
-                    {quickBook.isbn}
-                  </div>
-                </div>
-
-                <div>
-                  <h2 className="serif" style={{ fontSize: '1.55rem', marginBottom: '0.35rem' }}>
-                    {quickBook.title}
-                  </h2>
-                  <p style={{ margin: '0 0 1rem', color: 'var(--text-secondary)', fontSize: '0.94rem' }}>
-                    by <strong>{quickBook.authors || 'Unknown Author'}</strong>
-                  </p>
-
-                  <div style={{ fontSize: '1.65rem', fontWeight: 800, marginBottom: '1rem' }}>
-                    ${Number(quickBook.selling_price).toFixed(2)}
-                  </div>
-
-                  <div className="stock-meter-wrap" style={{ marginBottom: '1.1rem' }}>
-                    <div className="stock-meter-label">
-                      <span>Availability</span>
-                      <span>{quickBook.stock_quantity} copies (min {quickBook.threshold})</span>
-                    </div>
-                    <div className="stock-meter-track">
-                      <div className="stock-meter-fill" style={{ width: `${pct}%`, background: meterColor }} />
-                    </div>
-                  </div>
-
-                  <div style={{ background: 'var(--surface-subtle)', border: '1px solid var(--border)', borderRadius: 12, padding: '0.85rem 1rem', marginBottom: '1.15rem' }}>
-                    <div style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--muted)', marginBottom: '0.45rem' }}>
-                      Publisher Details
-                    </div>
-                    <div className="detail-row">
-                      <Icon name="book" size={14} />
-                      <strong>{quickBook.publisher_name}</strong>
-                    </div>
-                    {quickBook.publisher_address && (
-                      <div className="detail-row">
-                        <Icon name="mapPin" size={14} />
-                        <span>{quickBook.publisher_address}</span>
-                      </div>
-                    )}
-                    {quickBook.publisher_phone && (
-                      <div className="detail-row" style={{ marginBottom: 0 }}>
-                        <Icon name="phone" size={14} />
-                        <span>{quickBook.publisher_phone}</span>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="qty-row">
-                    <div className="qty-stepper">
-                      <button
-                        type="button"
-                        disabled={quickBook.stock_quantity <= 0 || getQty(quickBook.isbn) <= 1}
-                        onClick={() => setQty(quickBook.isbn, getQty(quickBook.isbn) - 1, quickBook.stock_quantity)}
-                      >
-                        <Icon name="minus" size={13} />
-                      </button>
-                      <span>{getQty(quickBook.isbn)}</span>
-                      <button
-                        type="button"
-                        disabled={quickBook.stock_quantity <= 0 || getQty(quickBook.isbn) >= quickBook.stock_quantity}
-                        onClick={() => setQty(quickBook.isbn, getQty(quickBook.isbn) + 1, quickBook.stock_quantity)}
-                      >
-                        <Icon name="plus" size={13} />
-                      </button>
-                    </div>
-                    <button
-                      className="btn btn-add"
-                      disabled={quickBook.stock_quantity <= 0}
-                      onClick={() => {
-                        addToCart(quickBook);
-                        setQuickBook(null);
-                      }}
-                    >
-                      <Icon name="cart" size={15} />
-                      Add to Cart
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        );
-      })()}
+      {quickBook && (
+        <QuickView book={quickBook} qty={getQty(quickBook.isbn)}
+          onQty={(n) => setQty(quickBook.isbn, n, quickBook.stock_quantity)}
+          onClose={() => setQuickBook(null)}
+          onAdd={() => { addToCart(quickBook); setQuickBook(null); }} />
+      )}
     </div>
   );
 }

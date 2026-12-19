@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n';
 import React, { useEffect, useState } from 'react';
 import { apiRequest } from '../api';
 import { Icon } from '../components/Icons';
@@ -5,6 +6,7 @@ import { Icon } from '../components/Icons';
 const CATEGORIES = ['Science', 'Art', 'Religion', 'History', 'Geography'];
 
 export default function AdminReportsPage({ notify }) {
+  const { t } = useI18n();
   const today = new Date().toISOString().slice(0, 10);
   const threeMonthsAgo = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
@@ -63,29 +65,29 @@ export default function AdminReportsPage({ notify }) {
     <div>
       <div className="page-header">
         <div>
-          <h2>Analytics &amp; System Reports</h2>
-          <p className="page-subtitle">Live sales metrics, top customers, bestsellers, and pending restocks.</p>
+          <h2>{t('Analytics & System Reports')}</h2>
+          <p className="page-subtitle">{t('Sales, top customers, bestsellers and pending restocks.')}</p>
         </div>
       </div>
 
       {/* KPI Row */}
       <div className="kpi-grid">
         <div className="kpi-card">
-          <div className="kpi-label">Books Sold (Period)</div>
+          <div className="kpi-label">{t('Books Sold (Period)')}</div>
           <div className="kpi-value">{salesReport ? salesReport.summary.total_books_sold : '—'}</div>
         </div>
         <div className="kpi-card">
-          <div className="kpi-label">Total Revenue</div>
+          <div className="kpi-label">{t('Total Revenue')}</div>
           <div className="kpi-value" style={{ color: 'var(--success)' }}>
             {salesReport ? `$${Number(salesReport.summary.total_revenue).toFixed(2)}` : '—'}
           </div>
         </div>
         <div className="kpi-card">
-          <div className="kpi-label">Completed Orders</div>
+          <div className="kpi-label">{t('Completed Orders')}</div>
           <div className="kpi-value">{salesReport ? salesReport.summary.total_orders : '—'}</div>
         </div>
         <div className="kpi-card">
-          <div className="kpi-label">Pending Restocks</div>
+          <div className="kpi-label">{t('Pending Restocks')}</div>
           <div className="kpi-value" style={{ color: pendingOrders.length > 0 ? 'var(--warning)' : 'var(--text)' }}>
             {pendingOrders.length}
           </div>
@@ -97,17 +99,17 @@ export default function AdminReportsPage({ notify }) {
         <h3>1. Sales in Time Period</h3>
         <div className="form-grid" style={{ maxWidth: 660 }}>
           <div>
-            <label>Start Date</label>
+            <label>{t('Start Date')}</label>
             <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
           </div>
           <div>
-            <label>End Date</label>
+            <label>{t('End Date')}</label>
             <input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
           </div>
           <div style={{ display: 'flex', alignItems: 'flex-end' }}>
             <button className="btn" onClick={loadSales}>
               <Icon name="chart" size={15} />
-              Update Report
+              {t('Update Report')}
             </button>
           </div>
         </div>
@@ -118,7 +120,7 @@ export default function AdminReportsPage({ notify }) {
         <div className="card">
           <h3>2. Top 5 Customers (Last 3 Months)</h3>
           {topCustomers.length === 0 ? (
-            <p className="page-subtitle">No sales in the last 3 months.</p>
+            <p className="page-subtitle">{t('No sales in the last 3 months.')}</p>
           ) : (
             <div className="bar-list">
               {topCustomers.map((c, idx) => (
@@ -181,15 +183,15 @@ export default function AdminReportsPage({ notify }) {
         <div className="card">
           <h3>4. Replenishment Count by Book</h3>
           <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem' }}>
-            <input value={isbnQuery} onChange={(e) => setIsbnQuery(e.target.value)} placeholder="Enter Book ISBN" />
-            <button className="btn" onClick={loadReplenish}>Check</button>
+            <input value={isbnQuery} onChange={(e) => setIsbnQuery(e.target.value)} placeholder={t('Enter Book ISBN')} />
+            <button className="btn" onClick={loadReplenish}>{t('Check')}</button>
           </div>
           {replenishReport && (
             <div style={{ background: 'var(--surface-subtle)', border: '1px solid var(--border)', borderRadius: 10, padding: '1rem' }}>
               <div style={{ fontWeight: 700, marginBottom: '0.25rem' }}>{replenishReport.title}</div>
               <div style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
-                Ordered from publisher <strong>{replenishReport.times_ordered}</strong> time(s) •{' '}
-                <strong>{replenishReport.total_units_ordered}</strong> total units
+                {t('Ordered from publisher')} <strong>{replenishReport.times_ordered}</strong> time(s) •{' '}
+                <strong>{replenishReport.total_units_ordered}</strong> {t('total units')}
               </div>
             </div>
           )}
@@ -202,10 +204,10 @@ export default function AdminReportsPage({ notify }) {
             <table>
               <thead>
                 <tr>
-                  <th>Order ID</th>
-                  <th>ISBN</th>
-                  <th>Qty</th>
-                  <th>Date</th>
+                  <th>{t('Order ID')}</th>
+                  <th>{t('ISBN')}</th>
+                  <th>{t('Qty')}</th>
+                  <th>{t('Date')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -220,7 +222,7 @@ export default function AdminReportsPage({ notify }) {
                 {pendingOrders.length === 0 && (
                   <tr>
                     <td colSpan="4" style={{ color: 'var(--muted)', textAlign: 'center', padding: '1rem' }}>
-                      All publisher orders are confirmed.
+                      {t('All publisher orders are confirmed.')}
                     </td>
                   </tr>
                 )}

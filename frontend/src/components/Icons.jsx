@@ -249,38 +249,38 @@ export function Icon({ name, size = 18, strokeWidth = 2 }) {
 
 export const CATEGORY_META = {
   Science: {
-    bg: 'linear-gradient(145deg, #0f172a 0%, #1e3a8a 48%, #3b82f6 100%)',
+    bg: 'linear-gradient(150deg,#24436b,#172c47)',
     accent: '#60a5fa',
     pillBg: 'rgba(59, 130, 246, 0.14)',
     pillText: '#1d4ed8',
-    spine: '#0b1530'
+    spine: '#172c47'
   },
   Art: {
-    bg: 'linear-gradient(145deg, #3b0764 0%, #831843 52%, #ec4899 100%)',
+    bg: 'linear-gradient(150deg,#7a2e55,#511d38)',
     accent: '#f472b6',
     pillBg: 'rgba(236, 72, 153, 0.14)',
     pillText: '#be185d',
-    spine: '#290440'
+    spine: '#511d38'
   },
   Religion: {
-    bg: 'linear-gradient(145deg, #022c22 0%, #065f46 52%, #10b981 100%)',
+    bg: 'linear-gradient(150deg,#2f5d50,#1e3d34)',
     accent: '#34d399',
     pillBg: 'rgba(16, 185, 129, 0.14)',
     pillText: '#047857',
-    spine: '#011c16'
+    spine: '#1e3d34'
   },
   History: {
-    bg: 'linear-gradient(145deg, #451a03 0%, #92400e 52%, #d97706 100%)',
+    bg: 'linear-gradient(150deg,#80502a,#56351b)',
     accent: '#fbbf24',
     pillBg: 'rgba(217, 119, 6, 0.15)',
     pillText: '#b45309',
-    spine: '#2d1102'
+    spine: '#56351b'
   },
   Geography: {
-    bg: 'linear-gradient(145deg, #042f2e 0%, #115e59 52%, #14b8a6 100%)',
+    bg: 'linear-gradient(150deg,#2b5c6b,#1b3c46)',
     accent: '#2dd4bf',
     pillBg: 'rgba(20, 184, 166, 0.15)',
     pillText: '#0f766e',
-    spine: '#021e1e'
+    spine: '#1b3c46'
   }
 };

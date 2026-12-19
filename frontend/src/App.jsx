@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { apiRequest } from './api';
 import { Icon } from './components/Icons';
 import Toast from './components/Toast';
+import { useI18n } from './i18n';
+import { NAV } from './config/nav';
 import AuthPage from './pages/AuthPage';
 import CatalogPage from './pages/CatalogPage';
 import CartPage from './pages/CartPage';
@@ -12,6 +14,7 @@ import AdminOrdersPage from './pages/AdminOrdersPage';
 import AdminReportsPage from './pages/AdminReportsPage';
 
 export default function App() {
+  const { t, lang, toggle } = useI18n();
   const [user, setUser] = useState(() => {
     const saved = localStorage.getItem('user');
     return saved ? JSON.parse(saved) : null;
@@ -74,6 +77,7 @@ export default function App() {
     return (
       <div>
         <div className="container" style={{ marginTop: 0, marginBottom: 0 }}>
+          <button className="btn lang-float" onClick={toggle}>{lang === 'en' ? 'العربية' : 'English'}</button>
           <AuthPage onAuthSuccess={handleAuthSuccess} />
         </div>
         <Toast toast={toast} onClose={() => setToast(null)} />
@@ -90,49 +94,19 @@ export default function App() {
           <div className="brand-mark">
             <Icon name="book" size={18} />
           </div>
-          <span>Alexandria Bookstore</span>
+          <span>{t('brand')}</span>
         </div>
 
+        <button className="btn lang-chip" onClick={toggle}>{lang === 'en' ? 'ع' : 'EN'}</button>
         <nav className="nav-links">
-          <button className={`nav-btn ${tab === 'catalog' ? 'active' : ''}`} onClick={() => setTab('catalog')}>
-            <Icon name="search" size={15} />
-            Catalog
-          </button>
-          <button className={`nav-btn ${tab === 'cart' ? 'active' : ''}`} onClick={() => setTab('cart')}>
-            <Icon name="cart" size={15} />
-            Cart
-            {cartCount > 0 && (
-              <span className={`nav-count ${cartPop ? 'pop' : ''}`}>{cartCount}</span>
-            )}
-          </button>
-          <button className={`nav-btn ${tab === 'orders' ? 'active' : ''}`} onClick={() => setTab('orders')}>
-            <Icon name="package" size={15} />
-            Orders
-          </button>
-          <button className={`nav-btn ${tab === 'profile' ? 'active' : ''}`} onClick={() => setTab('profile')}>
-            <Icon name="user" size={15} />
-            Profile
-          </button>
-
-          {user.role === 'Admin' && (
-            <>
-              <span className="nav-divider" />
-              <button className={`nav-btn admin-tab ${tab === 'admin-books' ? 'active' : ''}`} onClick={() => setTab('admin-books')}>
-                <Icon name="layers" size={15} />
-                Inventory
-              </button>
-              <button className={`nav-btn admin-tab ${tab === 'admin-orders' ? 'active' : ''}`} onClick={() => setTab('admin-orders')}>
-                <Icon name="truck" size={15} />
-                Restocks
-              </button>
-              <button className={`nav-btn admin-tab ${tab === 'admin-reports' ? 'active' : ''}`} onClick={() => setTab('admin-reports')}>
-                <Icon name="chart" size={15} />
-                Reports
-              </button>
-            </>
-          )}
-
-          <span className="nav-divider" />
+          {NAV.filter((n) => !n.admin || user.role === 'Admin').map((n) => (
+            <button key={n.id} className={`nav-btn ${tab === n.id ? 'active' : ''}`} onClick={() => setTab(n.id)}>
+              <Icon name={n.icon} size={17} />
+              {t(n.label || n.id)}
+              {n.id === 'cart' && cartCount > 0 && <span className={`nav-count ${cartPop ? 'pop' : ''}`}>{cartCount}</span>}
+            </button>
+          ))}
+          <button className="nav-btn" onClick={toggle}>{lang === 'en' ? 'العربية' : 'English'}</button>
           <button
             className="nav-btn theme-btn"
             onClick={toggleTheme}
@@ -147,7 +121,7 @@ export default function App() {
           </span>
           <button className="nav-btn logout-btn" onClick={handleLogout} title="Logout (clears cart)">
             <Icon name="logout" size={15} />
-            Logout
+            {t('logout')}
           </button>
         </nav>
       </header>

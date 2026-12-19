@@ -1,8 +1,10 @@
+import { useI18n } from '../i18n';
 import React, { useEffect, useState } from 'react';
 import { apiRequest } from '../api';
 import { Icon } from '../components/Icons';
 
 export default function ProfilePage({ onProfileUpdated, notify }) {
+  const { t } = useI18n();
   const [meta, setMeta] = useState({ username: '', role: '' });
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState({
@@ -56,8 +58,8 @@ export default function ProfilePage({ onProfileUpdated, notify }) {
     <div style={{ maxWidth: 680, margin: '0 auto' }}>
       <div className="page-header">
         <div>
-          <h2>Account Settings</h2>
-          <p className="page-subtitle">Update your contact info, shipping address, or password.</p>
+          <h2>{t('Account Settings')}</h2>
+          <p className="page-subtitle">{t('Update your contact info, shipping address, or password.')}</p>
         </div>
       </div>
 
@@ -76,38 +78,38 @@ export default function ProfilePage({ onProfileUpdated, notify }) {
         <form onSubmit={handleSubmit} className="form-stack">
           <div className="form-grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
             <div>
-              <label>First Name</label>
+              <label>{t('First Name')}</label>
               <input value={form.first_name} onChange={update('first_name')} required />
             </div>
             <div>
-              <label>Last Name</label>
+              <label>{t('Last Name')}</label>
               <input value={form.last_name} onChange={update('last_name')} required />
             </div>
           </div>
 
           <div className="form-grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
             <div>
-              <label>Email Address</label>
+              <label>{t('Email Address')}</label>
               <input type="email" value={form.email} onChange={update('email')} required />
             </div>
             <div>
-              <label>Phone Number</label>
+              <label>{t('Phone Number')}</label>
               <input value={form.phone_number} onChange={update('phone_number')} required />
             </div>
           </div>
 
           <div>
-            <label>Shipping Address</label>
+            <label>{t('Shipping Address')}</label>
             <input value={form.shipping_address} onChange={update('shipping_address')} required />
           </div>
 
           <div style={{ paddingTop: '0.75rem', borderTop: '1px solid var(--border)' }}>
-            <label>Change Password (optional)</label>
+            <label>{t('Change Password (optional)')}</label>
             <input
               type="password"
               value={form.password}
               onChange={update('password')}
-              placeholder="Leave blank to keep your current password"
+              placeholder={t('Leave blank to keep your current password')}
             />
           </div>
 
